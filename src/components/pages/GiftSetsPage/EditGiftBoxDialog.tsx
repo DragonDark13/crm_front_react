@@ -100,7 +100,7 @@ const EditGiftBoxDialog = ({
                 );
             }
         } else {
-            showSnackbarMessage('Quantity exceeds available stock.', "warning")
+            showSnackbarMessage('Кількість перевищує доступний залишок.', "warning")
 
         }
     };
