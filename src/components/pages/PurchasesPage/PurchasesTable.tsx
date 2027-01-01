@@ -113,7 +113,7 @@ const PurchasesTable: React.FC = () => {
                 setPriceRangeFilterSlider([0, 1000]);
             }
         } catch (error) {
-            console.error('Error fetching purchase history:', error);
+            console.error('Помилка завантаження історії закупівель:', error);
         }
     }, []);
 
