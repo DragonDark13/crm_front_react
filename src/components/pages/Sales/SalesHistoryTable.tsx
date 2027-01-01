@@ -109,7 +109,7 @@ const SalesHistoryTable: React.FC = () => {
             .then(setSalesData)
             .catch((error) => {
                 if (!controller.signal.aborted) {
-                    console.error('Error loading sales data:', error);
+                    console.error('Помилка завантаження даних про продажі:', error);
                 }
             });
 
