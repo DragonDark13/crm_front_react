@@ -301,7 +301,7 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleModalClose('openPurchase');
-                    showSnackbarMessage('Purchase submitted successfully!', 'success');
+                    showSnackbarMessage('Закупівлю успішно оформлено!', 'success');
                 },
                 onError: () => showSnackbarMessage('Не вдалося обробити закупівлю!', 'error'),
                 onRefreshError: () => showSnackbarMessage('Закупівлю збережено, але не вдалося оновити список товарів.', 'warning')
@@ -317,7 +317,7 @@ export const useProductsCatalog = ({
                 {
                     onSuccess: () => {
                         handleModalClose('openSale');
-                        showSnackbarMessage('Sale completed successfully!', 'success');
+                        showSnackbarMessage('Продаж успішно завершено!', 'success');
                     },
                     onError: (error) => {
                         console.error('Не вдалося зберегти продаж!', error);
