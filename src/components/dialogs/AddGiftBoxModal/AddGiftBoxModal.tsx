@@ -59,7 +59,7 @@ const AddGiftBoxModal = ({
                         existingProduct.quantity += 1;
                     } else {
                         // Якщо досягнута максимальна кількість, нічого не робимо
-                        showSnackbarMessage('Max quantity reached for this product.', 'warning'); // Show success
+                        showSnackbarMessage('Досягнуто максимальної кількості цього товару.', 'warning'); // Show success
                         // message
 
                     }
@@ -85,7 +85,7 @@ const AddGiftBoxModal = ({
                     if (existing.quantity < value.available_quantity) {
                         existing.quantity += 1;
                     } else {
-                        showSnackbarMessage('Max quantity reached for this packaging.', 'warning'); //
+                        showSnackbarMessage('Досягнуто максимальної кількості цього пакування.', 'warning'); //
                     }
                     return updated;
                 } else {
@@ -145,7 +145,7 @@ const AddGiftBoxModal = ({
                 );
             }
         } else {
-            showSnackbarMessage('Quantity exceeds available stock.', "warning")
+            showSnackbarMessage('Кількість перевищує доступний залишок.', "warning")
         }
     };
 
@@ -232,7 +232,7 @@ const AddGiftBoxModal = ({
                                 quantity: item.quantity,
                             }))
                         })}>
-                    Save Gift Set
+                    Зберегти подарунковий набір
                 </Button>
             </DialogActions>
         </CustomDialog>

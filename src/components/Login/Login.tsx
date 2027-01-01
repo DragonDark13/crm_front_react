@@ -38,7 +38,7 @@ const Login: React.FC = () => {
             showSnackbarMessage('Ви ввійшли в систему', 'success')
             navigate('/crm_front_react/'); // Перенаправляємо на захищену сторінку після логіну
         } catch (error) {
-            setError('Invalid username or password');
+            setError('Неправильне ім’я користувача або пароль');
             console.error('Login failed', error);
         }
     };
@@ -57,11 +57,11 @@ const Login: React.FC = () => {
                 }}
             >
                 <Typography variant="h5" gutterBottom>
-                    Login
+                    Вхід до системи
                 </Typography>
                 <form onSubmit={handleSubmit} style={{width: '100%'}}>
                     <TextField
-                        label="Username"
+                        label="Ім’я користувача"
                         variant="outlined"
                         fullWidth
                         margin="normal"
@@ -70,7 +70,7 @@ const Login: React.FC = () => {
                         required
                     />
                     <TextField
-                        label="Password"
+                        label="Пароль"
                         type={showPassword ? 'text' : 'password'} // Перемикання типу
                         variant="outlined"
                         fullWidth
@@ -101,7 +101,7 @@ const Login: React.FC = () => {
                         fullWidth
                         sx={{marginTop: 2}}
                     >
-                        Login
+                        Вхід до системи
                     </Button>
                 </form>
             </Box>

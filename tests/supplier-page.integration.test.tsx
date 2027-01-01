@@ -126,7 +126,7 @@ describe('SupplierPage integration', () => {
         })));
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         expect(mocks.fetchSuppliersFunc).toHaveBeenCalledOnce();
-        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Supplier completed successfully!', 'success');
+        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Постачальника успішно збережено!', 'success');
     });
 
     it('keeps the create dialog open and displays an error when supplier creation fails', async () => {
@@ -141,12 +141,12 @@ describe('SupplierPage integration', () => {
         fireEvent.click(within(dialog).getByRole('button', { name: 'Зберегти постачальника' }));
 
         await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(
-            'There was an error saving the supplier!',
+            'Не вдалося зберегти постачальника!',
             'error'
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
         expect(mocks.fetchSuppliersFunc).not.toHaveBeenCalled();
-        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Supplier completed successfully!', 'success');
+        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Постачальника успішно збережено!', 'success');
     });
 
     it('updates a supplier and closes the edit dialog after success', async () => {
@@ -166,7 +166,7 @@ describe('SupplierPage integration', () => {
         })));
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         expect(mocks.fetchSuppliersFunc).toHaveBeenCalledOnce();
-        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Supplier completed successfully!', 'success');
+        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Постачальника успішно збережено!', 'success');
     });
 
     it('does not show a success message or close the edit dialog when supplier update fails', async () => {
@@ -183,12 +183,12 @@ describe('SupplierPage integration', () => {
 
         await waitFor(() => expect(mocks.updateSupplier).toHaveBeenCalledOnce());
         await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(
-            'There was an error updating the supplier!',
+            'Не вдалося оновити постачальника!',
             'error'
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
         expect(mocks.fetchSuppliersFunc).not.toHaveBeenCalled();
-        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Supplier completed successfully!', 'success');
+        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Постачальника успішно збережено!', 'success');
     });
 
     it('checks supplier dependencies before opening the delete confirmation', async () => {
@@ -332,8 +332,8 @@ describe('SupplierPage integration', () => {
         }));
         const {rerender} = renderSupplierPage(true, suppliers);
 
-        fireEvent.click(screen.getAllByLabelText('Go to next page')[0]);
-        expect(screen.getAllByLabelText('Go to previous page')[0].hasAttribute('disabled')).toBe(false);
+        fireEvent.click(screen.getAllByLabelText('Перейти до наступної сторінки')[0]);
+        expect(screen.getAllByLabelText('Перейти до попередньої сторінки')[0].hasAttribute('disabled')).toBe(false);
 
         vi.mocked(useSuppliers).mockReturnValue({
             suppliers: suppliers.slice(0, 10),
@@ -343,7 +343,7 @@ describe('SupplierPage integration', () => {
         rerender(<SupplierPage />);
 
         await waitFor(() => {
-            expect(screen.getAllByLabelText('Go to previous page').every(button => button.hasAttribute('disabled'))).toBe(true);
+            expect(screen.getAllByLabelText('Перейти до попередньої сторінки').every(button => button.hasAttribute('disabled'))).toBe(true);
         });
     });
 

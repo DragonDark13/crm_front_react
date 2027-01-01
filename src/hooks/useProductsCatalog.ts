@@ -202,13 +202,13 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleCloseDeleteModal();
-                    showSnackbarMessage('Product deleted successfully!', 'success');
+                    showSnackbarMessage('Товар успішно видалено!', 'success');
                 },
                 onError: (error) => {
-                    console.error('There was an error deleting the product!', error);
-                    showSnackbarMessage('Failed to delete the product!', 'error');
+                    console.error('Не вдалося видалити товар!', error);
+                    showSnackbarMessage('Не вдалося видалити товар!', 'error');
                 },
-                onRefreshError: () => showSnackbarMessage('Product was deleted, but the product list could not be refreshed.', 'warning')
+                onRefreshError: () => showSnackbarMessage('Товар видалено, але не вдалося оновити список товарів.', 'warning')
             }
         );
     };
@@ -230,7 +230,7 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleModalClose('openAdd');
-                    showSnackbarMessage('Product added successfully!', 'success');
+                    showSnackbarMessage('Товар успішно додано!', 'success');
                 },
                 onError: (error) => {
                     console.error('There was an error adding the product!', error);
@@ -247,7 +247,7 @@ export const useProductsCatalog = ({
                         'error'
                     );
                 },
-                onRefreshError: () => showSnackbarMessage('Product was added, but the product list could not be refreshed.', 'warning')
+                onRefreshError: () => showSnackbarMessage('Товар додано, але не вдалося оновити список товарів.', 'warning')
             }
         );
     };
@@ -259,18 +259,18 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleModalClose('openEdit');
-                    showSnackbarMessage('Product updated successfully!', 'success');
+                    showSnackbarMessage('Товар успішно оновлено!', 'success');
                 },
                 onError: (error) => {
                     console.error('There was an error updating the product!', error);
                     showSnackbarMessage(
                         isDuplicateProductNameError(error)
                             ? 'Товар із такою назвою вже існує. Вкажи іншу назву.'
-                            : 'Failed to update the product!',
+                            : 'Не вдалося оновити товар!',
                         'error'
                     );
                 },
-                onRefreshError: () => showSnackbarMessage('Product was updated, but the product list could not be refreshed.', 'warning')
+                onRefreshError: () => showSnackbarMessage('Товар оновлено, але не вдалося оновити список товарів.', 'warning')
             }
         );
     };
@@ -301,10 +301,10 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleModalClose('openPurchase');
-                    showSnackbarMessage('Purchase submitted successfully!', 'success');
+                    showSnackbarMessage('Закупівлю успішно оформлено!', 'success');
                 },
-                onError: () => showSnackbarMessage('There was an error processing the purchase!', 'error'),
-                onRefreshError: () => showSnackbarMessage('Purchase was saved, but the product list could not be refreshed.', 'warning')
+                onError: () => showSnackbarMessage('Не вдалося обробити закупівлю!', 'error'),
+                onRefreshError: () => showSnackbarMessage('Закупівлю збережено, але не вдалося оновити список товарів.', 'warning')
             }
         );
     };
@@ -317,13 +317,13 @@ export const useProductsCatalog = ({
                 {
                     onSuccess: () => {
                         handleModalClose('openSale');
-                        showSnackbarMessage('Sale completed successfully!', 'success');
+                        showSnackbarMessage('Продаж успішно завершено!', 'success');
                     },
                     onError: (error) => {
-                        console.error('There was an error saving the sale!', error);
-                        showSnackbarMessage('Failed to save the sale!', 'error');
+                        console.error('Не вдалося зберегти продаж!', error);
+                        showSnackbarMessage('Не вдалося зберегти продаж!', 'error');
                     },
-                    onRefreshError: () => showSnackbarMessage('Sale was saved, but the product list could not be refreshed.', 'warning')
+                    onRefreshError: () => showSnackbarMessage('Продаж збережено, але не вдалося оновити список товарів.', 'warning')
                 }
             );
         }
@@ -336,13 +336,13 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleModalClose("openAddSupplierOpen");
-                    showSnackbarMessage('Supplier completed successfully!', 'success');
+                    showSnackbarMessage('Постачальника успішно додано!', 'success');
                 },
                 onError: (error) => {
-                    console.error('There was an error saving the supplier!', error);
-                    showSnackbarMessage('There was an error saving the supplier!', 'error');
+                    console.error('Не вдалося зберегти постачальника!', error);
+                    showSnackbarMessage('Не вдалося зберегти постачальника!', 'error');
                 },
-                onRefreshError: () => showSnackbarMessage('Supplier was saved, but the supplier list could not be refreshed.', 'warning')
+                onRefreshError: () => showSnackbarMessage('Постачальника збережено, але не вдалося оновити список постачальників.', 'warning')
             }
         );
     };
@@ -502,13 +502,13 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleModalClose("openCategoryCreate");
-                    showSnackbarMessage('Category added successfully!', 'success');
+                    showSnackbarMessage('Категорію успішно додано!', 'success');
                 },
                 onError: (error) => {
-                    console.error('There was an error adding the category!', error);
-                    showSnackbarMessage('Failed to add the Category!', 'error');
+                    console.error('Не вдалося додати категорію!', error);
+                    showSnackbarMessage('Не вдалося додати категорію!', 'error');
                 },
-                onRefreshError: () => showSnackbarMessage('Category was added, but the category list could not be refreshed.', 'warning')
+                onRefreshError: () => showSnackbarMessage('Категорію додано, але не вдалося оновити список категорій.', 'warning')
             }
         );
     };

@@ -79,7 +79,7 @@ export const PackagingProvider = ({ children }: PropsWithChildren) => {
     //         const response = await axios.post('/api/packaging', newPackaging);
     //         setPackagingMaterials((prevOptions) => [...prevOptions, response.data]);
     //     } catch (err) {
-    //         setError(err.message || 'Failed to add new packaging');
+    //         setError(err.message || 'Не вдалося додати нове пакування');
     //     }
     // };
 

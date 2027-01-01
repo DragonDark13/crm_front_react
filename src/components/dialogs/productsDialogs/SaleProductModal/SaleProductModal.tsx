@@ -133,13 +133,13 @@ const SaleProductModal = ({
             .then(response => {
                 console.log('Response:', response); // Лог для перевірки відповіді
                 setOpenAddNewCustomerDialog(false);
-                showSnackbarMessage('Customer created successfully!', 'success')
+                showSnackbarMessage('Покупця успішно створено!', 'success')
                 // Закриваємо модальне вікно після створення
             })
             .catch((error: AxiosError) => {
                 console.log('Error Response:', error.response); // Лог для перевірки помилки
 
-                showSnackbarMessage('Error creating customer: ' + error.message, 'error')
+                showSnackbarMessage('Помилка створення покупця: ' + error.message, 'error')
                 console.error('Error creating customer:', error);
             });
     };

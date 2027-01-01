@@ -49,7 +49,7 @@ export const ProductProvider: React.FC<PropsWithChildren> = ({ children }:PropsW
         return false;
       }
 
-      setLoadingState({ isLoading: false, error: 'There was an error fetching the products!' });
+      setLoadingState({ isLoading: false, error: 'Не вдалося завантажити товари!' });
       return false;
     }
   }, []);

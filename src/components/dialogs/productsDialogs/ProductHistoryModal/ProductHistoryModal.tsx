@@ -156,7 +156,7 @@ const ProductHistoryModal = ({productId, openHistory, onClose, productName}: IPr
             })
             .catch(error => {
                 if (requestId !== historyRequestId.current) return;
-                console.error('There was an error fetching the product history!', error);
+                console.error('Не вдалося завантажити історію товару!', error);
             });
 
         return () => {

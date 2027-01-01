@@ -57,7 +57,7 @@ const CustomerPage: React.FC = () => {
             })
             .catch(error => {
                 console.error('Error fetching customer details:', error);
-                showSnackbarMessage('Error fetching customer details.', 'error');
+                showSnackbarMessage('Не вдалося завантажити дані покупця.', 'error');
             });
     };
 
@@ -70,7 +70,7 @@ const CustomerPage: React.FC = () => {
         }).catch((error: unknown) => {
             showSnackbarMessage(
 
-                'Error creating customer: ' + getApiErrorMessage(error),
+                'Помилка створення покупця: ' + getApiErrorMessage(error),
 
                 'error'
 
@@ -113,13 +113,13 @@ const CustomerPage: React.FC = () => {
             {
                 onSuccess: () => {
                     setOpenEditCustomerDialog(false);
-                    showSnackbarMessage('Customer updated successfully!', 'success');
+                    showSnackbarMessage('Покупця успішно оновлено!', 'success');
                 },
                 onError: (error) => {
-                    showSnackbarMessage('Error updating customer: ' + getApiErrorMessage(error), 'error');
+                    showSnackbarMessage('Помилка оновлення покупця: ' + getApiErrorMessage(error), 'error');
                 },
                 onRefreshError: () => {
-                    showSnackbarMessage('Customer was updated, but the customer list could not be refreshed.', 'warning');
+                    showSnackbarMessage('Дані покупця оновлено, але не вдалося оновити список покупців.', 'warning');
                 }
             }
         );
@@ -135,9 +135,9 @@ const CustomerPage: React.FC = () => {
             () => deleteCustomerData(customerId),
             fetchGetAllCustomersFunc,
             {
-                onSuccess: () => showSnackbarMessage('Customer deleted successfully!', 'success'),
-                onError: (error) => showSnackbarMessage('Error deleting customer: ' + getApiErrorMessage(error), 'error'),
-                onRefreshError: () => showSnackbarMessage('Customer was deleted, but the customer list could not be refreshed.', 'warning')
+                onSuccess: () => showSnackbarMessage('Покупця успішно видалено!', 'success'),
+                onError: (error) => showSnackbarMessage('Помилка видалення покупця: ' + getApiErrorMessage(error), 'error'),
+                onRefreshError: () => showSnackbarMessage('Покупця видалено, але не вдалося оновити список покупців.', 'warning')
             }
         );
     };
@@ -160,7 +160,7 @@ const CustomerPage: React.FC = () => {
                 fetchGetAllCustomersFunc,
                 {
                     onSuccess: () => showSnackbarMessage('Клієнта успішно видалено!', 'success'),
-                    onError: (error) => showSnackbarMessage('Error deleting customer: ' + getApiErrorMessage(error), 'error'),
+                    onError: (error) => showSnackbarMessage('Помилка видалення покупця: ' + getApiErrorMessage(error), 'error'),
                     onRefreshError: () => showSnackbarMessage('Клієнта видалено, але список не вдалося оновити.', 'warning')
                 }
             );
@@ -181,9 +181,9 @@ const CustomerPage: React.FC = () => {
                     <TableHead>
                         <TableRow>
                             <RenderHeaderCell>Ім&apos;я</RenderHeaderCell>
-                            <RenderHeaderCell>Єлектронна пошта</RenderHeaderCell>
+                            <RenderHeaderCell>Електронна пошта</RenderHeaderCell>
                             <RenderHeaderCell>Телефонний номер</RenderHeaderCell>
-                            <RenderHeaderCell>Address</RenderHeaderCell>
+                            <RenderHeaderCell>Адреса</RenderHeaderCell>
                             <RenderHeaderCell>Дії</RenderHeaderCell>
                         </TableRow>
                     </TableHead>

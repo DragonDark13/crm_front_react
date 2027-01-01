@@ -72,7 +72,7 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
 
     // const handleGiftSell = async () => {
     //     if (!customer) { // Перевірка чи вибрано покупця
-    //         showSnackbarMessage('Please select a customer to proceed with the sale.', 'error');
+    //         showSnackbarMessage('Оберіть покупця, щоб продовжити продаж.', 'error');
     //         return;
     //     }
     //
@@ -124,17 +124,17 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                 console.log('Response:', response);
                 setOpenAddNewCustomerDialog(false);
                 resetNewCustomerDataModal()
-                showSnackbarMessage('Customer created successfully!', 'success');
+                showSnackbarMessage('Покупця успішно створено!', 'success');
             })
             .catch((error: AxiosError) => {
 
                 if (axios.isAxiosError(error)) {
                     showSnackbarMessage(
-                        'Error creating customer: ' + (error.message ?? 'Unknown error'),
+                        'Помилка створення покупця: ' + (error.message ?? 'Невідома помилка'),
                         'error'
                     );
                 } else {
-                    showSnackbarMessage('Unknown error', 'error');
+                    showSnackbarMessage('Невідома помилка', 'error');
                 }
 
             });
@@ -165,7 +165,7 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                             <Grid item xs={5}>{product.name}</Grid>
                             <Grid item xs={3}>{product.price} грн</Grid>
                             <Grid item xs={1}>{product.quantity} шт</Grid>
-                            <Grid item xs={3}>Total: {(product.price * product.quantity).toFixed(2)} грн</Grid>
+                            <Grid item xs={3}>Разом: {(product.price * product.quantity).toFixed(2)} грн</Grid>
                         </Grid>
                     ))}
 
@@ -174,7 +174,7 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                             <Grid item xs={5}>{packaging.name}</Grid>
                             <Grid item xs={3}>{packaging.price} грн</Grid>
                             <Grid item xs={1}>{packaging.quantity} шт</Grid>
-                            <Grid item xs={3}>Total: {(packaging.price * packaging.quantity).toFixed(2)} грн</Grid>
+                            <Grid item xs={3}>Разом: {(packaging.price * packaging.quantity).toFixed(2)} грн</Grid>
                         </Grid>
                     ))}
 
@@ -189,10 +189,10 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                     </Typography>
                     <Grid container alignItems={"center"} spacing={2}>
                         <Grid item xs={12} md={3}>
-                            <DateFieldCustom label="Sale Date" value={saleDate}
+                            <DateFieldCustom label="Дата продажу" value={saleDate}
                                              onChange={(e) => setSaleDate(e.target.value)}/>
                             {/*<TextField*/}
-                            {/*    label="Sale Date"*/}
+                            {/*    label="Дата продажу"*/}
                             {/*    type="date"*/}
                             {/*    value={saleDate}*/}
                             {/*    onChange={(e) => setSaleDate(e.target.value)}*/}
@@ -203,10 +203,10 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
 
                         </Grid>
                         <Grid item xs={12} md={3}>
-                            <PriceField sx={{marginBottom: 0}} label="Selling Price" value={sellingPrice}
+                            <PriceField sx={{marginBottom: 0}} label="Ціна продажу" value={sellingPrice}
                                         onChange={(e) => setSellingPrice(parseFloat(e.target.value))}/>
                             {/*<TextField*/}
-                            {/*    label="Selling Price"*/}
+                            {/*    label="Ціна продажу"*/}
                             {/*    type="number"*/}
                             {/*    value={sellingPrice}*/}
                             {/*    onChange={(e) => setSellingPrice(parseFloat(e.target.value))}*/}
@@ -260,7 +260,7 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                         variant="contained"
                         disabled={loading|| !isAuthenticated}
                     >
-                        {loading ? 'Processing...' : 'Продати'}
+                        {loading ? 'Обробка...' : 'Продати'}
                     </Button>
                 </DialogActions>
             </CustomDialog>

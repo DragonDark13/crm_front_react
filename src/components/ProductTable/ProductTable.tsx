@@ -244,13 +244,13 @@ const ProductTable: React.FC<IProductTableProps> = ({
                                                 <Typography
                                                     variant={"subtitle2"}
                                                     className={clsx("supplier_name")}
-                                                    title={product.supplier?.name || 'N/A'}
+                                                    title={product.supplier?.name || 'Не вказано'}
                                                     color={product.supplier?.is_active ? 'textDisabled' : 'inherit'}
                                                     sx={{
                                                         textOverflow: 'ellipsis',
                                                         whiteSpace: 'nowrap'
                                                     }}>
-                                                    {product.supplier?.name || 'N/A'}
+                                                    {product.supplier?.name || 'Не вказано'}
                                                 </Typography>
                                             </TableCell>
                                             <TableCell size={"small"}>

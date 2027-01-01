@@ -84,7 +84,7 @@ const GiftSetList: React.FC<IGiftSetList> = ({isAuthenticated}) => {
 // Handle deleting the gift set
     const handleDelete = (giftSetId: number) => {
         // Підтвердження і видалення набору
-        if (window.confirm("Are you sure you want to delete this gift set?")) {
+        if (window.confirm("Ти справді хочеш видалити цей подарунковий набір?")) {
             deleteGiftSet(giftSetId)
         }
     };

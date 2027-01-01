@@ -143,7 +143,7 @@ const ProductsCatalog: React.FC<IProductsCatalogProps> = ({
                     <Box display="flex" flexDirection="column" alignItems="center">
                         <CircularProgress/> {/* Прелоадер */}
                         <Typography variant="h6" sx={{mt: 2}}>
-                            Loading...
+                            Завантаження...
                         </Typography>
                     </Box>
                 </Box>
@@ -333,7 +333,7 @@ const ProductsCatalog: React.FC<IProductsCatalogProps> = ({
                 onClose={() => handleModalClose("snackbarNotifyOpen")}
                 message={`${lowQuantityProducts.length} товарів з низькою кількістю`}
                 action={
-                    <IconButton size="small" aria-label="close" color="inherit"
+                    <IconButton size="small" aria-label="Закрити" color="inherit"
                                 onClick={() => handleModalClose("snackbarNotifyOpen")}>
                         <CloseIcon fontSize="small"/>
                     </IconButton>

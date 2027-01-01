@@ -131,11 +131,11 @@ const AddButtonWithMenu = () => {
             fetchCategoriesFunc();
 
             handleModalClose("openCategoryCreate"); // Закрити модальне вікно після додавання
-            showSnackbarMessage('Category added successfully!', 'success'); // Show success message
+            showSnackbarMessage('Категорію успішно додано!', 'success'); // Show success message
 
         })
             .catch(error => {
-                showSnackbarMessage('Failed to add the Category!', 'error'); // Show error message
+                showSnackbarMessage('Не вдалося додати категорію!', 'error'); // Show error message
 
                 console.error('There was an error adding the product!', error);
             });
@@ -148,12 +148,12 @@ const AddButtonWithMenu = () => {
             .then(() => {
                 handleModalClose("openAddSupplierOpen");
                 fetchSuppliersFunc(); // Оновити список постачальників після додавання
-                showSnackbarMessage('Supplier completed successfully!', 'success'); // Show success message
+                showSnackbarMessage('Постачальника успішно додано!', 'success'); // Show success message
 
             })
             .catch((error) => {
-                console.error('There was an error saving the supplier!', error);
-                showSnackbarMessage('There was an error saving the supplier!', "error");
+                console.error('Не вдалося зберегти постачальника!', error);
+                showSnackbarMessage('Не вдалося зберегти постачальника!', "error");
             });
     };
 
@@ -172,7 +172,7 @@ const AddButtonWithMenu = () => {
             })
             .catch((error: AxiosError) => {
                 console.error('Error creating customer:', error);
-                showSnackbarMessage('Error creating customer: ' + error.message || 'Unknown error', 'error');
+                showSnackbarMessage('Помилка створення покупця: ' + error.message || 'Невідома помилка', 'error');
             });
     };
 
@@ -182,22 +182,22 @@ const AddButtonWithMenu = () => {
 
         addNewPackagingMaterial(newPackagingData).then(() => {
             handleModalClose("addNewPackage")
-            showSnackbarMessage('Packaging Material added successfully!', 'success');
+            showSnackbarMessage('Матеріал для пакування успішно додано!', 'success');
         }).catch((error: AxiosError) => {
-            console.error('Error creating packaging material:', error);
-            showSnackbarMessage('Error creating packaging material: ' + error.message || 'Unknown error', 'error');
+            console.error('Помилка створення матеріалу для пакування:', error);
+            showSnackbarMessage('Помилка створення матеріалу для пакування: ' + error.message || 'Невідома помилка', 'error');
 
         });
     };
 
     const handleAddNewGiftBox = async (handleAddNewGiftBox: IHandleAddNewGiftBox) => {
         if (!handleAddNewGiftBox.name.trim()) {
-            showSnackbarMessage('The gift set must have a name.', 'warning'); // Show success message
+            showSnackbarMessage('Подарунковий набір повинен мати назву.', 'warning'); // Show success message
             return;
         }
 
         if (handleAddNewGiftBox.selectedProducts.length === 0 && handleAddNewGiftBox.selectedPackaging.length === 0) {
-            showSnackbarMessage('The gift set must contain at least one product or packaging.', 'warning'); // Show success message
+            showSnackbarMessage('Подарунковий набір має містити хоча б один товар або матеріал для пакування.', 'warning'); // Show success message
             return;
         }
 

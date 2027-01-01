@@ -87,7 +87,7 @@ describe('CustomerPage CRUD integration', () => {
         fireEvent.click(within(dialog).getByRole('button', { name: 'Створити' }));
 
         await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(
-            expect.stringContaining('Error creating customer: HTTP 400: invalid customer'),
+            expect.stringContaining('Помилка створення покупця: HTTP 400: invalid customer'),
             'error'
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
@@ -124,7 +124,7 @@ describe('CustomerPage CRUD integration', () => {
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
         expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith(
-            'Customer updated successfully!',
+            'Покупця успішно оновлено!',
             'success'
         );
     });
@@ -140,7 +140,7 @@ describe('CustomerPage CRUD integration', () => {
         fireEvent.click(within(dialog).getByRole('button', { name: 'Зберегти' }));
 
         await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(
-            'Customer updated successfully!',
+            'Покупця успішно оновлено!',
             'success'
         ));
         expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(

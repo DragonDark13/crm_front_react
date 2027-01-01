@@ -94,7 +94,7 @@ const PackagingMaterialList: React.FC = () => {
                     const mappedData = mapMaterialHistory(data, supplierData);
                     setMaterialHistory(mappedData);
                 })
-                .catch((error) => console.error('Error fetching packaging materials:', error));
+                .catch((error) => console.error('Помилка завантаження матеріалів для пакування:', error));
         };
 
         const handleOpenHistoryDialog = (material: IMaterial) => {
@@ -135,7 +135,7 @@ const PackagingMaterialList: React.FC = () => {
         //     } else {
         //         fetchListPackagingMaterials()
         //             .then((response) => setMaterials(response.materials))
-        //             .catch((error) => console.error('Error fetching packaging materials:', error));
+        //             .catch((error) => console.error('Помилка завантаження матеріалів для пакування:', error));
         //     }
         //
         // }, []);

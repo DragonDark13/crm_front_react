@@ -15,9 +15,9 @@ const LoginPage: React.FC<LoginPageProps> = ({ setUserRole }) => {
 
   return (
     <div>
-      <h2>Login</h2>
+      <h2>Вхід до системи</h2>
       <TextField
-        label="Enter Role"
+        label="Введіть роль"
         value={role}
         onChange={(e) => setRole(e.target.value)}
         variant="outlined"

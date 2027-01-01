@@ -68,19 +68,19 @@ export default function Dashboard() {
 
     const adjustedProfitExpenses = profitExpenses.length === 1
         ? [
-            {monthName: "Start", sales: 0, expenses: 0, profit: 0}, // фіктивна стартова точка
+            {monthName: "Початок", sales: 0, expenses: 0, profit: 0}, // фіктивна стартова точка
             ...profitExpenses
         ]
         : profitExpenses;
 
 
     const adjustedCustomerActivity = customerActivity.length > 0
-  ? [{ day: "Start", active_customers: 0 }, ...customerActivity]
+  ? [{ day: "Початок", active_customers: 0 }, ...customerActivity]
   : customerActivity;
 
     return (
         <Box sx={{flex: 1, marginLeft: 0, padding: 0}}>
-            <Typography className="crm-page-title" component="h1" variant="h4" gutterBottom>Dashboard Statistics</Typography>
+            <Typography className="crm-page-title" component="h1" variant="h4" gutterBottom>Статистика панелі керування</Typography>
 
             <Grid container spacing={3}>
                 {/* Продажі по місяцях */}

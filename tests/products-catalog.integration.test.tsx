@@ -239,7 +239,7 @@ describe('ProductsCatalog CRUD integration', () => {
         fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm product delete' }));
 
         await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(
-            'Failed to delete the product!',
+            'Не вдалося видалити товар!',
             'error'
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
@@ -320,7 +320,7 @@ describe('ProductsCatalog CRUD integration', () => {
         fireEvent.click(within(dialog).getByRole('button', { name: 'Save product edit' }));
 
         await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(
-            'Failed to update the product!',
+            'Не вдалося оновити товар!',
             'error'
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();

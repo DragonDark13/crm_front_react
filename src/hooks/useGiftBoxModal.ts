@@ -18,12 +18,12 @@ export const useGiftBoxModal = (
 
     const handleAddNewGiftBox = async (giftBox: IHandleAddNewGiftBox) => {
         if (!giftBox.name.trim()) {
-            showSnackbarMessage('The gift set must have a name.', 'warning');
+            showSnackbarMessage('Подарунковий набір повинен мати назву.', 'warning');
             return;
         }
 
         if (giftBox.selectedProducts.length === 0 && giftBox.selectedPackaging.length === 0) {
-            showSnackbarMessage('The gift set must contain at least one product or packaging.', 'warning');
+            showSnackbarMessage('Подарунковий набір має містити хоча б один товар або матеріал для пакування.', 'warning');
             return;
         }
 

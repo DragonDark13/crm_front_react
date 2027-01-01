@@ -133,11 +133,11 @@ const SupplierPage: React.FC = () => {
             .then(() => {
                 setOpenAddModal(false);
                 fetchSuppliersFunc();
-                showSnackbarMessage('Supplier completed successfully!', 'success');
+                showSnackbarMessage('Постачальника успішно збережено!', 'success');
             })
             .catch((error) => {
-                console.error('There was an error saving the supplier!', error);
-                showSnackbarMessage('There was an error saving the supplier!', "error");
+                console.error('Не вдалося зберегти постачальника!', error);
+                showSnackbarMessage('Не вдалося зберегти постачальника!', "error");
             });
     };
 
@@ -169,11 +169,11 @@ const SupplierPage: React.FC = () => {
             }
 
             fetchSuppliersFunc();
-            showSnackbarMessage('Supplier completed successfully!', 'success');
+            showSnackbarMessage('Постачальника успішно збережено!', 'success');
             setOpenEditModal(false);
         } catch (error) {
-            console.error('Error editing supplier:', error);
-            showSnackbarMessage('There was an error updating the supplier!', 'error');
+            console.error('Помилка редагування постачальника:', error);
+            showSnackbarMessage('Не вдалося оновити постачальника!', 'error');
         }
     };
 
@@ -289,13 +289,13 @@ const SupplierPage: React.FC = () => {
                                     <Stack direction="row" alignItems="flex-start" justifyContent="space-between" gap={1}>
                                         <Box sx={{minWidth: 0}}>
                                             <Typography variant="subtitle1" fontWeight={700}>{supplier.name}</Typography>
-                                            <Typography variant="caption" color="text.secondary">{supplier.type}</Typography>
+                                            <Typography variant="caption" color="text.secondary">{supplier.type === "product" ? "Товари" : "Пакування"}</Typography>
                                         </Box>
                                         <Chip size="small" color={supplier.is_active ? "success" : "default"} label={supplier.is_active ? "Активний" : "Неактивний"} />
                                     </Stack>
                                     <Divider />
                                     <Typography variant="body2">Контакт: {supplier.contact_info || 'Не вказано'}</Typography>
-                                    <Typography variant="body2">Email: {supplier.email || 'Не вказано'}</Typography>
+                                    <Typography variant="body2">Електронна пошта: {supplier.email || 'Не вказано'}</Typography>
                                     <Typography variant="body2">Телефон: {supplier.phone_number || 'Не вказано'}</Typography>
                                     <Typography variant="body2">Адреса: {supplier.address || 'Не вказано'}</Typography>
                                     <Stack direction="row" justifyContent="flex-end">
@@ -330,7 +330,7 @@ const SupplierPage: React.FC = () => {
                             <RenderHeaderCell>Тип</RenderHeaderCell>
                             <RenderHeaderCell>Назва постачальника</RenderHeaderCell>
                             <RenderHeaderCell>Контактна інформація</RenderHeaderCell>
-                            <RenderHeaderCell>Email</RenderHeaderCell>
+                            <RenderHeaderCell>Електронна пошта</RenderHeaderCell>
                             <RenderHeaderCell>Телефон</RenderHeaderCell>
                             <RenderHeaderCell>Адреса</RenderHeaderCell>
                             <RenderHeaderCell>Дії</RenderHeaderCell>

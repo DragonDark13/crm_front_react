@@ -59,11 +59,11 @@ export const CustomerProvider: React.FC<PropsWithChildren> = ({children}:PropsWi
         if (!isMountedRef.current) return;
 
         setCustomers(prevCustomers => [...prevCustomers, response.customer]);
-        showSnackbarMessage('Customer created successfully!', 'success');
+        showSnackbarMessage('Покупця успішно створено!', 'success');
 
         const refreshed = await fetchGetAllCustomersFunc();
         if (!refreshed && isMountedRef.current) {
-            showSnackbarMessage('Customer was created, but the customer list could not be refreshed.', 'warning');
+            showSnackbarMessage('Покупця створено, але не вдалося оновити список покупців.', 'warning');
         }
     }, [fetchGetAllCustomersFunc, showSnackbarMessage]);
 

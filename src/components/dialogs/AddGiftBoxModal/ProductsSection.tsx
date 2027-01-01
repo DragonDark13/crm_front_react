@@ -54,7 +54,7 @@ const ProductsSection = ({
                                 );
                             })}
                             getOptionLabel={(option) => option.name}
-                            renderInput={(params) => <TextField {...params} label="Select a Product"/>}
+                            renderInput={(params) => <TextField {...params} label="Оберіть товар"/>}
                             isOptionEqualToValue={(option, value) => option.id === value.id}
                             disableClearable
                             renderOption={(props, option) => (

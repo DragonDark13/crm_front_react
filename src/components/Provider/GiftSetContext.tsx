@@ -57,7 +57,7 @@ export const GiftSetProvider: React.FC<PropsWithChildren> = ({children}:PropsWit
 
             requestIdRef.current += 1;
             setGiftSets(prevSets => prevSets.filter(giftSet => giftSet.id !== giftSetId));
-            showSnackbarMessage('Gift set removed successfully', 'success');
+            showSnackbarMessage('Подарунковий набір успішно видалено', 'success');
             return true;
         } catch (error) {
             if (!isMountedRef.current) return false;
@@ -78,7 +78,7 @@ export const GiftSetProvider: React.FC<PropsWithChildren> = ({children}:PropsWit
             await fetchGiftSetsData();
             if (!isMountedRef.current) return false;
 
-            showSnackbarMessage('Gift set created successfully', 'success');
+            showSnackbarMessage('Подарунковий набір успішно створено', 'success');
             return true;
         } catch (error) {
             if (!isMountedRef.current) return false;
