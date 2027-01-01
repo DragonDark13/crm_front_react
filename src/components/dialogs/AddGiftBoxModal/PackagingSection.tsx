@@ -48,7 +48,7 @@ const PackagingSection = ({
                                 );
                             })}
                             getOptionLabel={(option) => option.name}
-                            renderInput={(params) => <TextField {...params} label="Select Packaging"/>}
+                            renderInput={(params) => <TextField {...params} label="Оберіть пакування"/>}
                             isOptionEqualToValue={(option, value) => option.id === value.id}
                             disableClearable
                             renderOption={(props, option) => (
