@@ -50,11 +50,11 @@ export const useNewProduct = () => {
             await addProduct(newProduct);
             await fetchProductsFunc();
             resetNewProduct();
-            showSnackbarMessage('Product added successfully!', 'success');
+            showSnackbarMessage('Товар успішно додано!', 'success');
             onSuccess?.();
         } catch (error) {
             console.error('Failed to add product', error);
-            showSnackbarMessage('Failed to add product!', 'error');
+            showSnackbarMessage('Не вдалося додати товар!', 'error');
         }
     };
 
