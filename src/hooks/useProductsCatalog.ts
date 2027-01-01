@@ -205,8 +205,8 @@ export const useProductsCatalog = ({
                     showSnackbarMessage('Product deleted successfully!', 'success');
                 },
                 onError: (error) => {
-                    console.error('There was an error deleting the product!', error);
-                    showSnackbarMessage('Failed to delete the product!', 'error');
+                    console.error('Не вдалося видалити товар!', error);
+                    showSnackbarMessage('Не вдалося видалити товар!', 'error');
                 },
                 onRefreshError: () => showSnackbarMessage('Product was deleted, but the product list could not be refreshed.', 'warning')
             }
@@ -266,7 +266,7 @@ export const useProductsCatalog = ({
                     showSnackbarMessage(
                         isDuplicateProductNameError(error)
                             ? 'Товар із такою назвою вже існує. Вкажи іншу назву.'
-                            : 'Failed to update the product!',
+                            : 'Не вдалося оновити товар!',
                         'error'
                     );
                 },
@@ -303,8 +303,8 @@ export const useProductsCatalog = ({
                     handleModalClose('openPurchase');
                     showSnackbarMessage('Purchase submitted successfully!', 'success');
                 },
-                onError: () => showSnackbarMessage('There was an error processing the purchase!', 'error'),
-                onRefreshError: () => showSnackbarMessage('Purchase was saved, but the product list could not be refreshed.', 'warning')
+                onError: () => showSnackbarMessage('Не вдалося обробити закупівлю!', 'error'),
+                onRefreshError: () => showSnackbarMessage('Закупівлю збережено, але не вдалося оновити список товарів.', 'warning')
             }
         );
     };
@@ -505,8 +505,8 @@ export const useProductsCatalog = ({
                     showSnackbarMessage('Category added successfully!', 'success');
                 },
                 onError: (error) => {
-                    console.error('There was an error adding the category!', error);
-                    showSnackbarMessage('Failed to add the Category!', 'error');
+                    console.error('Не вдалося додати категорію!', error);
+                    showSnackbarMessage('Не вдалося додати категорію!', 'error');
                 },
                 onRefreshError: () => showSnackbarMessage('Category was added, but the category list could not be refreshed.', 'warning')
             }
