@@ -72,7 +72,7 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
 
     // const handleGiftSell = async () => {
     //     if (!customer) { // Перевірка чи вибрано покупця
-    //         showSnackbarMessage('Please select a customer to proceed with the sale.', 'error');
+    //         showSnackbarMessage('Оберіть покупця, щоб продовжити продаж.', 'error');
     //         return;
     //     }
     //
@@ -165,7 +165,7 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                             <Grid item xs={5}>{product.name}</Grid>
                             <Grid item xs={3}>{product.price} грн</Grid>
                             <Grid item xs={1}>{product.quantity} шт</Grid>
-                            <Grid item xs={3}>Total: {(product.price * product.quantity).toFixed(2)} грн</Grid>
+                            <Grid item xs={3}>Разом: {(product.price * product.quantity).toFixed(2)} грн</Grid>
                         </Grid>
                     ))}
 
@@ -174,7 +174,7 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                             <Grid item xs={5}>{packaging.name}</Grid>
                             <Grid item xs={3}>{packaging.price} грн</Grid>
                             <Grid item xs={1}>{packaging.quantity} шт</Grid>
-                            <Grid item xs={3}>Total: {(packaging.price * packaging.quantity).toFixed(2)} грн</Grid>
+                            <Grid item xs={3}>Разом: {(packaging.price * packaging.quantity).toFixed(2)} грн</Grid>
                         </Grid>
                     ))}
 
