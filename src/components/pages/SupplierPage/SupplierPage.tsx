@@ -133,7 +133,7 @@ const SupplierPage: React.FC = () => {
             .then(() => {
                 setOpenAddModal(false);
                 fetchSuppliersFunc();
-                showSnackbarMessage('Supplier completed successfully!', 'success');
+                showSnackbarMessage('Постачальника успішно збережено!', 'success');
             })
             .catch((error) => {
                 console.error('Не вдалося зберегти постачальника!', error);
@@ -169,7 +169,7 @@ const SupplierPage: React.FC = () => {
             }
 
             fetchSuppliersFunc();
-            showSnackbarMessage('Supplier completed successfully!', 'success');
+            showSnackbarMessage('Постачальника успішно збережено!', 'success');
             setOpenEditModal(false);
         } catch (error) {
             console.error('Помилка редагування постачальника:', error);
