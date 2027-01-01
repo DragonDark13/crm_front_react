@@ -185,7 +185,7 @@ const AddButtonWithMenu = () => {
             showSnackbarMessage('Матеріал для пакування успішно додано!', 'success');
         }).catch((error: AxiosError) => {
             console.error('Помилка створення матеріалу для пакування:', error);
-            showSnackbarMessage('Error creating packaging material: ' + error.message || 'Невідома помилка', 'error');
+            showSnackbarMessage('Помилка створення матеріалу для пакування: ' + error.message || 'Невідома помилка', 'error');
 
         });
     };
