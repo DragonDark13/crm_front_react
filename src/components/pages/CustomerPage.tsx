@@ -57,7 +57,7 @@ const CustomerPage: React.FC = () => {
             })
             .catch(error => {
                 console.error('Error fetching customer details:', error);
-                showSnackbarMessage('Error fetching customer details.', 'error');
+                showSnackbarMessage('Не вдалося завантажити дані покупця.', 'error');
             });
     };
 
@@ -119,7 +119,7 @@ const CustomerPage: React.FC = () => {
                     showSnackbarMessage('Помилка оновлення покупця: ' + getApiErrorMessage(error), 'error');
                 },
                 onRefreshError: () => {
-                    showSnackbarMessage('Customer was updated, but the customer list could not be refreshed.', 'warning');
+                    showSnackbarMessage('Дані покупця оновлено, але не вдалося оновити список покупців.', 'warning');
                 }
             }
         );
@@ -137,7 +137,7 @@ const CustomerPage: React.FC = () => {
             {
                 onSuccess: () => showSnackbarMessage('Покупця успішно видалено!', 'success'),
                 onError: (error) => showSnackbarMessage('Помилка видалення покупця: ' + getApiErrorMessage(error), 'error'),
-                onRefreshError: () => showSnackbarMessage('Customer was deleted, but the customer list could not be refreshed.', 'warning')
+                onRefreshError: () => showSnackbarMessage('Покупця видалено, але не вдалося оновити список покупців.', 'warning')
             }
         );
     };
@@ -181,9 +181,9 @@ const CustomerPage: React.FC = () => {
                     <TableHead>
                         <TableRow>
                             <RenderHeaderCell>Ім&apos;я</RenderHeaderCell>
-                            <RenderHeaderCell>Єлектронна пошта</RenderHeaderCell>
+                            <RenderHeaderCell>Електронна пошта</RenderHeaderCell>
                             <RenderHeaderCell>Телефонний номер</RenderHeaderCell>
-                            <RenderHeaderCell>Address</RenderHeaderCell>
+                            <RenderHeaderCell>Адреса</RenderHeaderCell>
                             <RenderHeaderCell>Дії</RenderHeaderCell>
                         </TableRow>
                     </TableHead>
