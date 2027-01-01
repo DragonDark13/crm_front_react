@@ -141,7 +141,7 @@ describe('SupplierPage integration', () => {
         fireEvent.click(within(dialog).getByRole('button', { name: 'Зберегти постачальника' }));
 
         await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(
-            'There was an error saving the supplier!',
+            'Не вдалося зберегти постачальника!',
             'error'
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
@@ -183,7 +183,7 @@ describe('SupplierPage integration', () => {
 
         await waitFor(() => expect(mocks.updateSupplier).toHaveBeenCalledOnce());
         await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith(
-            'There was an error updating the supplier!',
+            'Не вдалося оновити постачальника!',
             'error'
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
