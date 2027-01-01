@@ -124,17 +124,17 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                 console.log('Response:', response);
                 setOpenAddNewCustomerDialog(false);
                 resetNewCustomerDataModal()
-                showSnackbarMessage('Customer created successfully!', 'success');
+                showSnackbarMessage('Покупця успішно створено!', 'success');
             })
             .catch((error: AxiosError) => {
 
                 if (axios.isAxiosError(error)) {
                     showSnackbarMessage(
-                        'Error creating customer: ' + (error.message ?? 'Unknown error'),
+                        'Помилка створення покупця: ' + (error.message ?? 'Невідома помилка'),
                         'error'
                     );
                 } else {
-                    showSnackbarMessage('Unknown error', 'error');
+                    showSnackbarMessage('Невідома помилка', 'error');
                 }
 
             });
@@ -260,7 +260,7 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                         variant="contained"
                         disabled={loading|| !isAuthenticated}
                     >
-                        {loading ? 'Processing...' : 'Продати'}
+                        {loading ? 'Обробка...' : 'Продати'}
                     </Button>
                 </DialogActions>
             </CustomDialog>
