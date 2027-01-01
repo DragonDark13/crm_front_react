@@ -289,7 +289,7 @@ const SalesHistoryTable: React.FC = () => {
                                 Назва
                             </RenderHeaderCell>
                             <RenderHeaderCell>Покупець</RenderHeaderCell>
-                            <RenderHeaderCell>Сумма</RenderHeaderCell>
+                            <RenderHeaderCell>Сума</RenderHeaderCell>
                             <RenderHeaderCell>Собівартість</RenderHeaderCell>
                             <RenderHeaderCell>Вигода</RenderHeaderCell>
                             <RenderHeaderCell>Дата</RenderHeaderCell>
