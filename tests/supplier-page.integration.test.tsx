@@ -332,8 +332,8 @@ describe('SupplierPage integration', () => {
         }));
         const {rerender} = renderSupplierPage(true, suppliers);
 
-        fireEvent.click(screen.getAllByLabelText('Go to next page')[0]);
-        expect(screen.getAllByLabelText('Go to previous page')[0].hasAttribute('disabled')).toBe(false);
+        fireEvent.click(screen.getAllByLabelText('Перейти до наступної сторінки')[0]);
+        expect(screen.getAllByLabelText('Перейти до попередньої сторінки')[0].hasAttribute('disabled')).toBe(false);
 
         vi.mocked(useSuppliers).mockReturnValue({
             suppliers: suppliers.slice(0, 10),
@@ -343,7 +343,7 @@ describe('SupplierPage integration', () => {
         rerender(<SupplierPage />);
 
         await waitFor(() => {
-            expect(screen.getAllByLabelText('Go to previous page').every(button => button.hasAttribute('disabled'))).toBe(true);
+            expect(screen.getAllByLabelText('Перейти до попередньої сторінки').every(button => button.hasAttribute('disabled'))).toBe(true);
         });
     });
 
