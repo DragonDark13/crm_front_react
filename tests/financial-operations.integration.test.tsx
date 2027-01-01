@@ -254,7 +254,7 @@ describe('ProductsCatalog financial operations integration', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Set sale values' }));
         fireEvent.click(screen.getByRole('button', { name: 'Submit sale' }));
 
-        await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Failed to save the sale!', 'error'));
+        await waitFor(() => expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Не вдалося зберегти продаж!', 'error'));
         expect(screen.getByRole('dialog', { name: 'Sale dialog' })).toBeTruthy();
         expect(mocks.fetchProductsFunc).not.toHaveBeenCalled();
         expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Продаж успішно завершено!', 'success');
