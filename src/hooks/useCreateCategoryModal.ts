@@ -24,14 +24,14 @@ export const useCreateCategoryModal = (
             .then((newCategory) => {
                 fetchCategoriesFunc();
                 close('openCategoryCreate');
-                showSnackbarMessage('Category added successfully!', 'success');
+                showSnackbarMessage('Категорію успішно додано!', 'success');
 
                 if (onSuccess) {
                     onSuccess(newCategory.category); // передаємо створену категорію назад
                 }
             })
             .catch(error => {
-                showSnackbarMessage('Failed to add the Category!', 'error');
+                showSnackbarMessage('Не вдалося додати категорію!', 'error');
                 console.error('There was an error adding the category!', error);
             });
     };
