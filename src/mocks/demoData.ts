@@ -71,7 +71,7 @@ export const createInitialDemoDatabase = (): DemoDatabase => {
         ],
         orders: [{id: 1, customer_id: 2, customer_name: 'Максим Петренко', customer_phone: '+380671010102', customer_email: 'max@example.test', delivery_address: 'Полтава, Україна', status: 'new', status_label: 'Нове', total_amount: 240, notes: 'Демонстраційне замовлення', created_at: '2026-11-22T10:30:00', items: [{id: 1, product_id: 2, product_name: products[1].name, article: products[1].article, quantity: 2, unit_price: 120, line_total: 240}], status_history: [{id: 1, from_status: null, to_status: 'new', changed_at: '2026-11-22T10:30:00', changed_by_username: null, note: 'Демонстраційне замовлення'}], available_transitions: ['confirmed', 'cancelled']}],
         returns: [
-            {id: 1, sale_id: 2, product_id: 2, product_name: products[1].name, customer_id: 2, customer_name: 'Максим Петренко', quantity_returned: 1, return_amount: 120, return_reason: 'Не підійшов дизайн', return_date: '2026-11-12', returned_by_username: 'demo.manager'}
+            {id: 1, sale_id: 2, product_id: 2, product_name: products[1].name, customer_id: 2, customer_name: 'Максим Петренко', quantity_returned: 1, return_amount: 120, return_reason: 'Не підійшов дизайн', return_date: '2026-11-12', returned_by_username: 'Демо-менеджер'}
         ],
         giftSetSales: [
             {id: 1, gift_set_id: 3, sold_at: '2026-11-20T12:00:00', sold_price: 290, quantity: 1, customer_id: 1, customer_name: 'Анна Коваленко'}
@@ -122,7 +122,7 @@ export const createInitialDemoDatabase = (): DemoDatabase => {
             id: productAuditHistoryId++,
             product_id: Number(item.product_id),
             changed_by_id: null,
-            changed_by_username: 'demo.manager',
+            changed_by_username: 'Демо-менеджер',
             action: 'purchase',
             field_name: 'available_quantity',
             old_value: null,
@@ -134,7 +134,7 @@ export const createInitialDemoDatabase = (): DemoDatabase => {
             id: productAuditHistoryId++,
             product_id: Number(item.product_id),
             changed_by_id: null,
-            changed_by_username: 'demo.manager',
+            changed_by_username: 'Демо-менеджер',
             action: 'sale',
             field_name: 'sold_quantity',
             old_value: null,
@@ -146,7 +146,7 @@ export const createInitialDemoDatabase = (): DemoDatabase => {
             id: productAuditHistoryId++,
             product_id: Number(item.product_id),
             changed_by_id: null,
-            changed_by_username: 'demo.manager',
+            changed_by_username: 'Демо-менеджер',
             action: 'return',
             field_name: 'available_quantity',
             old_value: null,

@@ -57,19 +57,19 @@ const readDatabase = (): DemoDatabase => {
             : [
                 ...purchases.filter(item => item.type === 'Product' && Number(item.product_id) > 0).map((item, index) => ({
                     id: index + 1, product_id: Number(item.product_id), changed_by_id: null,
-                    changed_by_username: 'demo.manager', action: 'purchase', field_name: 'available_quantity',
+                    changed_by_username: 'Демо-менеджер', action: 'purchase', field_name: 'available_quantity',
                     old_value: null, new_value: String(item.quantity || 0),
                     reason: 'Міграція демонстраційної історії', changed_at: `${item.date} 09:00:00`
                 })),
                 ...sales.map((item, index) => ({
                     id: purchases.length + index + 1, product_id: Number(item.product_id), changed_by_id: null,
-                    changed_by_username: 'demo.manager', action: 'sale', field_name: 'sold_quantity',
+                    changed_by_username: 'Демо-менеджер', action: 'sale', field_name: 'sold_quantity',
                     old_value: null, new_value: String(item.quantity_sold || 0), reason: null,
                     changed_at: `${item.sale_date} 12:00:00`
                 })),
                 ...returns.map((item, index) => ({
                     id: purchases.length + sales.length + index + 1, product_id: Number(item.product_id), changed_by_id: null,
-                    changed_by_username: 'demo.manager', action: 'return', field_name: 'available_quantity',
+                    changed_by_username: 'Демо-менеджер', action: 'return', field_name: 'available_quantity',
                     old_value: null, new_value: String(item.quantity_returned || 0),
                     reason: String(item.return_reason || ''), changed_at: String(item.return_date)
                 }))
@@ -174,7 +174,7 @@ const addProductAuditHistory = (
         id: nextId(database.productAuditHistory),
         product_id: productId,
         changed_by_id: null,
-        changed_by_username: 'demo.manager',
+        changed_by_username: 'Демо-менеджер',
         action,
         field_name: fieldName,
         old_value: oldValue === null || oldValue === undefined ? null : String(oldValue),
@@ -279,11 +279,11 @@ const adapter: AxiosAdapter = async config => {
     if (method === 'get' && path.startsWith('/demo-images/')) {
         const imageUrl = `${window.location.origin}${import.meta.env.BASE_URL}${path.slice(1)}`;
         const imageResponse = await fetch(imageUrl);
-        if (!imageResponse.ok) return response(config, {error: 'Demo image not found'}, 404);
+        if (!imageResponse.ok) return response(config, {error: 'Демонстраційне зображення не знайдено'}, 404);
         const imageBlob = await imageResponse.blob();
         return response(config, imageBlob, 200, imageResponse.headers.get('content-type') || 'image/svg+xml');
     } else if (method === 'get' && path === '/me') {
-        data = {roles: ['manager'], username: 'demo.manager'};
+        data = {roles: ['manager'], username: 'Демо-менеджер'};
     } else if (method === 'post' && path === '/login') {
         data = {token: 'github-pages-demo-token', message: 'Демо-вхід успішний'};
     } else if (method === 'post' && path === '/logout') {
@@ -523,7 +523,7 @@ const adapter: AxiosAdapter = async config => {
         }
     } else if (method === 'get' && path.startsWith('/product/') && path.endsWith('/history')) {
         const product = database.products.find(item => item.id === id);
-        if (!product) return response(config, {error: 'Product not found'}, 404);
+        if (!product) return response(config, {error: 'Товар не знайдено'}, 404);
         data = {
             stock_history: database.productStockHistory
                 .filter(item => Number(item.product_id) === id)
@@ -568,19 +568,19 @@ const adapter: AxiosAdapter = async config => {
         };
     } else if (method === 'get' && path.startsWith('/product/')) {
         const product = database.products.find(item => item.id === id);
-        if (!product) return response(config, {error: 'Product not found'}, 404);
+        if (!product) return response(config, {error: 'Товар не знайдено'}, 404);
         data = product;
     } else if (method === 'get' && path.startsWith('/customers_details/')) {
         const customer = database.customers.find(item => item.id === id);
-        if (!customer) return response(config, {error: 'Customer not found'}, 404);
+        if (!customer) return response(config, {error: 'Клієнта не знайдено'}, 404);
         data = {...customer, sales: database.sales.filter(item => Number(item.customer_id) === id)};
     } else if (method === 'get' && path.startsWith('/supplier/') && path.endsWith('/purchase-history')) {
         const supplier = database.suppliers.find(item => item.id === id);
-        if (!supplier) return response(config, {error: 'Supplier not found'}, 404);
+        if (!supplier) return response(config, {error: 'Постачальника не знайдено'}, 404);
         data = {supplier: supplier.name, purchase_history: database.purchases.filter(item => Number(item.supplier_id) === id), products: database.products.filter(item => (item.supplier as Record<string, unknown> | null)?.id === id)};
     } else if (method === 'get' && path.startsWith('/supplier/') && path.endsWith('/products')) {
         const supplier = database.suppliers.find(item => item.id === id);
-        if (!supplier) return response(config, {error: 'Supplier not found'}, 404);
+        if (!supplier) return response(config, {error: 'Постачальника не знайдено'}, 404);
         data = {supplier: supplier.name, products: database.products.filter(item => (item.supplier as Record<string, unknown> | null)?.id === id).map(item => ({id: item.id, name: item.name}))};
     } else if (method === 'post' && path === '/add_new_product') {
         const supplier = database.suppliers.find(item => item.id === Number(body.supplier_id)) || null;
@@ -608,7 +608,7 @@ const adapter: AxiosAdapter = async config => {
         data = makeProductResponse(product);
     } else if (method === 'put' && path.startsWith('/product/')) {
         const index = database.products.findIndex(item => item.id === id);
-        if (index < 0) return response(config, {error: 'Product not found'}, 404);
+        if (index < 0) return response(config, {error: 'Товар не знайдено'}, 404);
         const product = database.products[index];
         const previousAvailable = Number(product.available_quantity || 0);
         const previousPurchasePrice = Number(product.purchase_price_per_item || 0);
@@ -635,7 +635,7 @@ const adapter: AxiosAdapter = async config => {
         data = makeProductResponse(updated);
     } else if (method === 'delete' && path.startsWith('/product/')) {
         const product = database.products.find(item => item.id === id);
-        if (!product) return response(config, {error: 'Product not found'}, 404);
+        if (!product) return response(config, {error: 'Товар не знайдено'}, 404);
         const hasHistory = database.productStockHistory.some(item => Number(item.product_id) === id)
             || database.productAuditHistory.some(item => Number(item.product_id) === id)
             || database.purchases.some(item => Number(item.product_id) === id)
@@ -656,20 +656,20 @@ const adapter: AxiosAdapter = async config => {
         const customer = {...body, id: nextId(database.customers)}; database.customers.push(customer); persist(); data = {message: 'Клієнта додано', customer};
     } else if (method === 'put' && path.startsWith('/update_customers/')) {
         const customerIndex = database.customers.findIndex(item => item.id === id);
-        if (customerIndex < 0) return response(config, {error: 'Customer not found'}, 404);
+        if (customerIndex < 0) return response(config, {error: 'Клієнта не знайдено'}, 404);
         database.customers[customerIndex] = {...database.customers[customerIndex], ...body};
         persist();
         data = database.customers[customerIndex];
     } else if (method === 'delete' && path.startsWith('/delete_customers/')) {
-        if (!database.customers.some(item => item.id === id)) return response(config, {error: 'Customer not found'}, 404);
-        if (database.sales.some(item => Number(item.customer_id) === id)) return response(config, {error: 'Customer has sales history and cannot be deleted'}, 409);
+        if (!database.customers.some(item => item.id === id)) return response(config, {error: 'Клієнта не знайдено'}, 404);
+        if (database.sales.some(item => Number(item.customer_id) === id)) return response(config, {error: 'Неможливо видалити клієнта, оскільки він має історію продажів'}, 409);
         database.customers = database.customers.filter(item => item.id !== id);
         persist();
     } else if (method === 'post' && path === '/add_new_category') {
         const category = {id: nextId(database.categories), name: String(body.name || '')}; database.categories.push(category); persist(); data = {message: 'Категорію додано', category};
     } else if (method === 'get' && path.startsWith('/materials/') && path.endsWith('/history')) {
         const material = database.packagingMaterials.find(item => item.id === id);
-        if (!material) return response(config, {error: 'Packaging material not found'}, 404);
+        if (!material) return response(config, {error: 'Пакувальний матеріал не знайдено'}, 404);
         data = {
             packaging_material_id: id,
             purchase_history: database.purchases
@@ -693,19 +693,19 @@ const adapter: AxiosAdapter = async config => {
         };
     } else if (method === 'get' && path.startsWith('/packaging-supplier/') && path.endsWith('/purchase-history')) {
         const supplier = database.packagingSuppliers.find(item => item.id === id);
-        if (!supplier) return response(config, {error: 'Packaging supplier not found'}, 404);
+        if (!supplier) return response(config, {error: 'Постачальника пакування не знайдено'}, 404);
         data = {supplier, purchase_history: database.purchases.filter(item => item.type === 'Packaging' && Number(item.supplier_id) === id).map(item => ({material: item.name, quantity_purchased: item.quantity, purchase_date: item.date, purchase_price_per_unit: item.price_per_item, purchase_total_price: item.total_price})), materials: database.packagingMaterials.filter(item => Number(item.packaging_material_supplier_id) === id).map(item => ({id: item.id, name: item.name}))};
     } else if (method === 'post' && path === '/add_new_packaging_suppliers') {
         const supplier = {...body, id: nextId(database.packagingSuppliers), is_active: true};
         database.packagingSuppliers.push(supplier); database.suppliers.push({...supplier, type: 'packaging'}); persist(); data = supplier;
     } else if (method === 'put' && path.startsWith('/packaging_supplier_edit/')) {
-        if (!database.packagingSuppliers.some(item => item.id === id)) return response(config, {error: 'Packaging supplier not found'}, 404);
+        if (!database.packagingSuppliers.some(item => item.id === id)) return response(config, {error: 'Постачальника пакування не знайдено'}, 404);
         database.packagingSuppliers = database.packagingSuppliers.map(item => item.id === id ? {...item, ...body} : item);
         database.suppliers = database.suppliers.map(item => item.id === id && item.type === 'packaging' ? {...item, ...body} : item);
         persist();
     } else if (method === 'delete' && path.startsWith('/delete_packaging_supplier/')) {
-        if (!database.packagingSuppliers.some(item => item.id === id)) return response(config, {error: 'Packaging supplier not found'}, 404);
-        if (database.packagingMaterials.some(item => Number(item.packaging_material_supplier_id) === id)) return response(config, {error: 'Supplier is linked to packaging materials'}, 409);
+        if (!database.packagingSuppliers.some(item => item.id === id)) return response(config, {error: 'Постачальника пакування не знайдено'}, 404);
+        if (database.packagingMaterials.some(item => Number(item.packaging_material_supplier_id) === id)) return response(config, {error: 'Постачальник пов’язаний із пакувальними матеріалами'}, 409);
         database.packagingSuppliers = database.packagingSuppliers.filter(item => item.id !== id);
         database.suppliers = database.suppliers.filter(item => !(item.id === id && item.type === 'packaging'));
         persist();
@@ -730,9 +730,9 @@ const adapter: AxiosAdapter = async config => {
     } else if (method === 'post' && path === '/update_packaging_status') {
         const material = database.packagingMaterials.find(item => item.id === Number(body.material_id));
         const quantityUsed = Number(body.quantity_used);
-        if (!material) return response(config, {error: 'Packaging material not found'}, 404);
-        if (!Number.isFinite(quantityUsed) || quantityUsed <= 0) return response(config, {error: 'Quantity used must be greater than zero'}, 400);
-        if (Number(material.available_quantity) < quantityUsed) return response(config, {error: 'Insufficient quantity available'}, 400);
+        if (!material) return response(config, {error: 'Пакувальний матеріал не знайдено'}, 404);
+        if (!Number.isFinite(quantityUsed) || quantityUsed <= 0) return response(config, {error: 'Кількість використаного пакування має бути більшою за нуль'}, 400);
+        if (Number(material.available_quantity) < quantityUsed) return response(config, {error: 'Недостатня кількість пакування в наявності'}, 400);
         material.available_quantity = Number(material.available_quantity) - quantityUsed;
         material.available_stock_cost = Number(material.available_stock_cost || 0) - quantityUsed * Number(material.purchase_price_per_unit || 0);
         if (material.available_quantity === 0) material.status = 'used';
@@ -741,7 +741,7 @@ const adapter: AxiosAdapter = async config => {
         data = {message: 'Залишок пакування оновлено', material};
     } else if (method === 'post' && path === '/purchase_current_packaging') {
         const material = database.packagingMaterials.find(item => item.id === Number(body.material_id));
-        if (!material) return response(config, {error: 'Packaging material not found'}, 404);
+        if (!material) return response(config, {error: 'Пакувальний матеріал не знайдено'}, 404);
         const quantity = Number(body.quantity || 0);
         const totalCost = Number(body.total_purchase_cost || 0);
         material.available_quantity = Number(material.available_quantity) + quantity;
@@ -769,10 +769,10 @@ const adapter: AxiosAdapter = async config => {
         data = {message: 'Пакування закуплено', material};
     } else if (method === 'post' && path.startsWith('/product/') && path.endsWith('/inventory')) {
         const product = database.products.find(item => item.id === id);
-        if (!product) return response(config, {error: 'Product not found'}, 404);
+        if (!product) return response(config, {error: 'Товар не знайдено'}, 404);
         const actualQuantity = Number(body.actual_quantity);
-        if (!Number.isInteger(actualQuantity) || actualQuantity < 0) return response(config, {error: 'actual_quantity must be a non-negative integer'}, 400);
-        if (body.reason !== undefined && typeof body.reason !== 'string') return response(config, {error: 'reason must be a string'}, 400);
+        if (!Number.isInteger(actualQuantity) || actualQuantity < 0) return response(config, {error: 'Фактична кількість має бути невід’ємним цілим числом'}, 400);
+        if (body.reason !== undefined && typeof body.reason !== 'string') return response(config, {error: 'Причина має бути текстовим значенням'}, 400);
 
         const giftSetsToDelete = database.giftSets.filter(giftSet =>
             giftSet.is_sold !== true
@@ -780,7 +780,7 @@ const adapter: AxiosAdapter = async config => {
         );
         const giftSetIds = giftSetsToDelete.map(giftSet => Number(giftSet.id));
         if (database.giftSetSales.some(sale => giftSetIds.includes(Number(sale.gift_set_id)))) {
-            return response(config, {error: 'An unsold gift set has sales history and cannot be safely removed'}, 409);
+            return response(config, {error: 'Неможливо безпечно видалити непроданий набір, оскільки він має історію продажів'}, 409);
         }
 
         const productRequirements = new Map<number, number>();
@@ -799,13 +799,13 @@ const adapter: AxiosAdapter = async config => {
         for (const [productId, quantity] of productRequirements) {
             const relatedProduct = database.products.find(item => Number(item.id) === productId);
             if (!relatedProduct || quantity <= 0 || Number(relatedProduct.reserved_quantity || 0) < quantity) {
-                return response(config, {error: `Reserved quantity is inconsistent for product ${productId}`}, 409);
+                return response(config, {error: `Зарезервована кількість товару ${productId} не відповідає обліковим даним`}, 409);
             }
         }
         for (const [materialId, quantity] of packagingRequirements) {
             const material = database.packagingMaterials.find(item => Number(item.id) === materialId);
             if (!material || quantity <= 0 || Number(material.reserved_quantity || 0) < quantity) {
-                return response(config, {error: `Reserved quantity is inconsistent for packaging ${materialId}`}, 409);
+                return response(config, {error: `Зарезервована кількість пакування ${materialId} не відповідає обліковим даним`}, 409);
             }
         }
 
@@ -890,11 +890,11 @@ const adapter: AxiosAdapter = async config => {
         const giftSet = {id: nextId(database.giftSets), name: body.name, description: body.description, gift_selling_price: Number(body.gift_selling_price || 0), total_price: totalPrice, products, packagings, is_sold: false};
         database.giftSets.push(giftSet);
         persist();
-        data = {message: 'Gift set created successfully', id: giftSet.id};
+        data = {message: 'Набір успішно створено', id: giftSet.id};
     } else if (method === 'put' && path.startsWith('/update_gift_set/')) {
         const giftSet = database.giftSets.find(item => item.id === id);
-        if (!giftSet) return response(config, {error: 'Gift set not found'}, 404);
-        if (giftSet.is_sold === true) return response(config, {error: 'Sold gift sets cannot be edited'}, 409);
+        if (!giftSet) return response(config, {error: 'Набір не знайдено'}, 404);
+        if (giftSet.is_sold === true) return response(config, {error: 'Продані набори не можна редагувати'}, 409);
 
         const previousProducts = giftSet.products as Record<string, unknown>[] || [];
         const previousPackagings = giftSet.packagings as Record<string, unknown>[] || [];
@@ -976,11 +976,11 @@ const adapter: AxiosAdapter = async config => {
         }
         Object.assign(giftSet, {name: body.name ?? giftSet.name, description: body.description ?? giftSet.description, gift_selling_price: body.gift_selling_price ?? giftSet.gift_selling_price, products, packagings, total_price: totalPrice});
         persist();
-        data = {message: 'Gift set updated successfully', id};
+        data = {message: 'Набір успішно оновлено', id};
     } else if (method === 'delete' && path.startsWith('/remove_gift_set/')) {
         const giftSet = database.giftSets.find(item => item.id === id);
-        if (!giftSet) return response(config, {error: 'Gift set not found'}, 404);
-        if (giftSet.is_sold === true) return response(config, {error: 'Sold gift sets cannot be removed'}, 409);
+        if (!giftSet) return response(config, {error: 'Набір не знайдено'}, 404);
+        if (giftSet.is_sold === true) return response(config, {error: 'Продані набори не можна видаляти'}, 409);
         const giftProducts = giftSet.products as Record<string, unknown>[] || [];
         const giftPackagings = giftSet.packagings as Record<string, unknown>[] || [];
         for (const item of giftProducts) {
@@ -1008,11 +1008,11 @@ const adapter: AxiosAdapter = async config => {
         database.giftSets = database.giftSets.filter(item => item.id !== id); persist();
     } else if (method === 'post' && path.startsWith('/product/') && path.endsWith('/purchase')) {
         const product = database.products.find(item => item.id === id);
-        if (!product) return response(config, {error: 'Product not found'}, 404);
+        if (!product) return response(config, {error: 'Товар не знайдено'}, 404);
         const quantity = Number(body.quantity || 0);
         const pricePerItem = Number(body.purchase_price_per_item || 0);
         const totalPrice = Number(body.purchase_total_price || 0);
-        if (!Number.isInteger(quantity) || quantity <= 0 || pricePerItem <= 0 || totalPrice <= 0) return response(config, {error: 'Invalid purchase quantity or price'}, 400);
+        if (!Number.isInteger(quantity) || quantity <= 0 || pricePerItem <= 0 || totalPrice <= 0) return response(config, {error: 'Некоректна кількість товару або ціна закупівлі'}, 400);
         const before = Number(product.available_quantity || 0);
         product.available_quantity = before + quantity;
         product.total_quantity = Number(product.total_quantity || 0) + quantity;
@@ -1038,7 +1038,7 @@ const adapter: AxiosAdapter = async config => {
         addProductAuditHistory(id, 'purchase', 'available_quantity', before, product.available_quantity);
         addProductAuditHistory(id, 'purchase', 'purchase_price_per_item', null, pricePerItem);
         persist();
-        data = {message: 'Purchase recorded successfully'};
+        data = {message: 'Закупівлю успішно зареєстровано'};
     } else if (method === 'post' && path.startsWith('/product/') && path.endsWith('/sale')) {
         const product = database.products.find(item => item.id === id);
         const quantity = Number(body.quantity || 0);
@@ -1046,12 +1046,12 @@ const adapter: AxiosAdapter = async config => {
         const packagingId = Number(body.packaging_id) || null;
         const packagingQuantity = Number(body.packaging_quantity || 0);
         const material = packagingId ? database.packagingMaterials.find(item => item.id === packagingId) : null;
-        if (!product) return response(config, {error: 'Product not found'}, 404);
-        if (!Number.isInteger(quantity) || quantity <= 0) return response(config, {error: 'Quantity sold must be greater than zero'}, 400);
-        if (Number(product.available_quantity) < quantity) return response(config, {error: 'Not enough quantity in stock'}, 400);
-        if (!customer) return response(config, {error: 'Customer not found'}, 404);
-        if (packagingId && !material) return response(config, {error: 'Packaging material not found'}, 404);
-        if (material && Number(material.available_quantity) < packagingQuantity) return response(config, {error: 'Not enough packaging material available'}, 400);
+        if (!product) return response(config, {error: 'Товар не знайдено'}, 404);
+        if (!Number.isInteger(quantity) || quantity <= 0) return response(config, {error: 'Кількість проданого товару має бути більшою за нуль'}, 400);
+        if (Number(product.available_quantity) < quantity) return response(config, {error: 'Недостатня кількість товару на складі'}, 400);
+        if (!customer) return response(config, {error: 'Клієнта не знайдено'}, 404);
+        if (packagingId && !material) return response(config, {error: 'Пакувальний матеріал не знайдено'}, 404);
+        if (material && Number(material.available_quantity) < packagingQuantity) return response(config, {error: 'Недостатньо пакувального матеріалу в наявності'}, 400);
 
         const before = Number(product.available_quantity || 0);
         const pricePerItem = Number(body.selling_price_per_item || 0);
@@ -1108,8 +1108,8 @@ const adapter: AxiosAdapter = async config => {
     } else if (method === 'post' && path.startsWith('/sell_gift_set/')) {
         const giftSet = database.giftSets.find(item => item.id === id && item.is_sold !== true);
         const customer = database.customers.find(item => item.id === Number(body.customer_id));
-        if (!giftSet) return response(config, {error: 'Gift set not found or already sold'}, 404);
-        if (!customer) return response(config, {error: 'Customer not found'}, 404);
+        if (!giftSet) return response(config, {error: 'Набір не знайдено або його вже продано'}, 404);
+        if (!customer) return response(config, {error: 'Клієнта не знайдено'}, 404);
         if (giftSet && customer) {
             const products = giftSet.products as Record<string, unknown>[] || [];
             const packagings = giftSet.packagings as Record<string, unknown>[] || [];
@@ -1138,8 +1138,8 @@ const adapter: AxiosAdapter = async config => {
             giftSet.is_sold = true;
             const sale = {id: nextId(database.giftSetSales || []), gift_set_id: id, sold_at: new Date().toISOString(), sold_price: Number(body.selling_price || 0), quantity: 1, customer_name: customer.name, customer_id: customer.id, products, packagings};
             database.giftSetSales = [...(database.giftSetSales || []), sale];
-            persist(); data = {message: 'Gift set sold successfully', sales_record: sale};
-        } else return response(config, {error: 'Gift set or customer not found'}, 404);
+            persist(); data = {message: 'Набір успішно продано', sales_record: sale};
+        } else return response(config, {error: 'Набір або клієнта не знайдено'}, 404);
     } else if (method === 'post' && path.startsWith('/sales/') && path.endsWith('/returns')) {
         const sale = database.sales.find(item => item.id === id);
         const product = sale ? database.products.find(item => item.id === sale.product_id) : undefined;
@@ -1147,14 +1147,14 @@ const adapter: AxiosAdapter = async config => {
         const previousReturns = database.returns.filter(item => item.sale_id === id);
         const alreadyReturned = previousReturns.reduce((sum, item) => sum + Number(item.quantity_returned || 0), 0);
         const remaining = Number(sale?.quantity_sold || 0) - alreadyReturned;
-        if (!sale || !product) return response(config, {error: 'Sale or product not found'}, 404);
-        if (!Number.isInteger(quantity) || quantity <= 0) return response(config, {error: 'Quantity must be a positive integer'}, 400);
-        if (quantity > remaining) return response(config, {error: `Return quantity exceeds the remaining quantity (${remaining})`}, 409);
+        if (!sale || !product) return response(config, {error: 'Продаж або товар не знайдено'}, 404);
+        if (!Number.isInteger(quantity) || quantity <= 0) return response(config, {error: 'Кількість має бути додатним цілим числом'}, 400);
+        if (quantity > remaining) return response(config, {error: `Кількість повернення перевищує залишок для повернення (${remaining})`}, 409);
         else {
             const refunded = previousReturns.reduce((sum, item) => sum + Number(item.return_amount || 0), 0);
             const remainingAmount = Number(sale.selling_total_price || 0) - refunded;
             const returnAmount = Number((quantity === remaining ? remainingAmount : remainingAmount * quantity / remaining).toFixed(2));
-            const returned = {id: nextId(database.returns), sale_id: id, product_id: product.id, product_name: product.name, customer_id: sale.customer_id, customer_name: sale.customer_name, quantity_returned: quantity, return_amount: returnAmount, return_reason: String(body.reason || '').trim() || null, return_date: new Date().toISOString(), returned_by_username: 'demo.manager'};
+            const returned = {id: nextId(database.returns), sale_id: id, product_id: product.id, product_name: product.name, customer_id: sale.customer_id, customer_name: sale.customer_name, quantity_returned: quantity, return_amount: returnAmount, return_reason: String(body.reason || '').trim() || null, return_date: new Date().toISOString(), returned_by_username: 'Демо-менеджер'};
             const before = Number(product.available_quantity || 0);
             product.available_quantity = before + quantity;
             product.sold_quantity = Math.max(0, Number(product.sold_quantity || 0) - quantity);
@@ -1164,13 +1164,13 @@ const adapter: AxiosAdapter = async config => {
             addProductStockHistory(Number(product.id), 'return', quantity, before, Number(product.available_quantity), returned.return_reason);
             addProductAuditHistory(Number(product.id), 'return', 'available_quantity', before, product.available_quantity, returned.return_reason);
             persist();
-            data = {message: 'Customer return recorded successfully', return: returned, available_quantity: product.available_quantity, remaining_return_quantity: remaining - quantity};
+            data = {message: 'Повернення клієнта успішно зареєстровано', return: returned, available_quantity: product.available_quantity, remaining_return_quantity: remaining - quantity};
         }
     } else if (method === 'post' && path === '/export-products-excel') {
         const requestedIds = Array.isArray(body.product_ids) ? body.product_ids.map(Number) : [];
-        if (!requestedIds.length) return response(config, {error: 'No product IDs provided'}, 400);
+        if (!requestedIds.length) return response(config, {error: 'Не вказано ID товарів'}, 400);
         const products = database.products.filter(product => requestedIds.includes(Number(product.id)));
-        if (!products.length) return response(config, {error: 'No matching products found'}, 404);
+        if (!products.length) return response(config, {error: 'Не знайдено відповідних товарів'}, 404);
         const workbook = new Blob([buildProductExportXml(products)], {type: 'application/vnd.ms-excel'});
         return response(config, workbook, 200, 'application/vnd.ms-excel');
 
@@ -1242,7 +1242,7 @@ const adapter: AxiosAdapter = async config => {
             paid: 'Оплачене', shipped: 'Відправлене', completed: 'Виконане', cancelled: 'Скасоване'
         };
         const history = Array.isArray(order.status_history) ? order.status_history as Record<string, unknown>[] : [];
-        history.push({id: nextId(history), from_status: currentStatus, to_status: nextStatus, changed_at: new Date().toISOString(), changed_by_username: 'demo.manager', note: null});
+        history.push({id: nextId(history), from_status: currentStatus, to_status: nextStatus, changed_at: new Date().toISOString(), changed_by_username: 'Демо-менеджер', note: null});
         order.status = nextStatus;
         order.status_label = labels[nextStatus] || nextStatus;
         order.status_history = history;
