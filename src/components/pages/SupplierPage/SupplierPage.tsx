@@ -172,7 +172,7 @@ const SupplierPage: React.FC = () => {
             showSnackbarMessage('Supplier completed successfully!', 'success');
             setOpenEditModal(false);
         } catch (error) {
-            console.error('Error editing supplier:', error);
+            console.error('Помилка редагування постачальника:', error);
             showSnackbarMessage('Не вдалося оновити постачальника!', 'error');
         }
     };
