@@ -191,7 +191,7 @@ describe('ProductsCatalog financial operations integration', () => {
             supplier_id: 2,
             purchase_date: expect.any(String)
         }));
-        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Purchase submitted successfully!', 'success');
+        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Закупівлю успішно оформлено!', 'success');
         expect(mocks.fetchProductsFunc).toHaveBeenCalledOnce();
         expect(screen.queryByRole('dialog', { name: 'Purchase dialog' })).toBeNull();
     });
@@ -209,7 +209,7 @@ describe('ProductsCatalog financial operations integration', () => {
         ));
         expect(screen.getByRole('dialog', { name: 'Purchase dialog' })).toBeTruthy();
         expect(mocks.fetchProductsFunc).not.toHaveBeenCalled();
-        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Purchase submitted successfully!', 'success');
+        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Закупівлю успішно оформлено!', 'success');
     });
 
     it('reports a saved purchase separately when the product refresh fails', async () => {
@@ -224,7 +224,7 @@ describe('ProductsCatalog financial operations integration', () => {
             'Purchase was saved, but the product list could not be refreshed.',
             'warning'
         ));
-        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Purchase submitted successfully!', 'success');
+        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Закупівлю успішно оформлено!', 'success');
     });
 
     it('submits sale data, closes the dialog and refreshes products after success', async () => {
