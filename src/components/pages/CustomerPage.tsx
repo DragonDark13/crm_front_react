@@ -70,7 +70,7 @@ const CustomerPage: React.FC = () => {
         }).catch((error: unknown) => {
             showSnackbarMessage(
 
-                'Error creating customer: ' + getApiErrorMessage(error),
+                'Помилка створення покупця: ' + getApiErrorMessage(error),
 
                 'error'
 
