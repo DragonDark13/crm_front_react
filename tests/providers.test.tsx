@@ -273,7 +273,7 @@ describe('CRUD provider refresh behavior', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Create customer' }));
 
         await waitFor(() => {
-            expect(screen.getByText('Customer was created, but the customer list could not be refreshed.')).toBeTruthy();
+            expect(screen.getByText('Покупця створено, але не вдалося оновити список покупців.')).toBeTruthy();
         });
         expect(screen.getByTestId('customer-ids').textContent).toBe('1');
     });
