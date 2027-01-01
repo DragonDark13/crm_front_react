@@ -71,7 +71,7 @@ const AddNewCustomerDialog = ({
                 <TextField
                     margin="dense"
                     name="email"
-                    label="Email"
+                    label="Електронна пошта"
                     type="email"
                     fullWidth
                     value={newCustomerData.email}
