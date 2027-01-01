@@ -35,7 +35,7 @@ const Dashboard: React.FC = () => {
                 </Typography>
 
                 <Typography variant="body2" align="center" sx={{marginBottom: 4}}>
-                    Token: {token ? 'Дійсний токен' : 'Немає токена'}
+                    Токен: {token ? 'Дійсний токен' : 'Немає токена'}
                 </Typography>
 
                 <Button variant="contained" color="secondary" onClick={handleLogout}>
