@@ -202,7 +202,7 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleCloseDeleteModal();
-                    showSnackbarMessage('Product deleted successfully!', 'success');
+                    showSnackbarMessage('Товар успішно видалено!', 'success');
                 },
                 onError: (error) => {
                     console.error('Не вдалося видалити товар!', error);
@@ -230,7 +230,7 @@ export const useProductsCatalog = ({
             {
                 onSuccess: () => {
                     handleModalClose('openAdd');
-                    showSnackbarMessage('Product added successfully!', 'success');
+                    showSnackbarMessage('Товар успішно додано!', 'success');
                 },
                 onError: (error) => {
                     console.error('There was an error adding the product!', error);
@@ -320,8 +320,8 @@ export const useProductsCatalog = ({
                         showSnackbarMessage('Sale completed successfully!', 'success');
                     },
                     onError: (error) => {
-                        console.error('There was an error saving the sale!', error);
-                        showSnackbarMessage('Failed to save the sale!', 'error');
+                        console.error('Не вдалося зберегти продаж!', error);
+                        showSnackbarMessage('Не вдалося зберегти продаж!', 'error');
                     },
                     onRefreshError: () => showSnackbarMessage('Sale was saved, but the product list could not be refreshed.', 'warning')
                 }
