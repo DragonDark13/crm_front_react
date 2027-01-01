@@ -126,7 +126,7 @@ describe('SupplierPage integration', () => {
         })));
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         expect(mocks.fetchSuppliersFunc).toHaveBeenCalledOnce();
-        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Supplier completed successfully!', 'success');
+        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Постачальника успішно збережено!', 'success');
     });
 
     it('keeps the create dialog open and displays an error when supplier creation fails', async () => {
@@ -146,7 +146,7 @@ describe('SupplierPage integration', () => {
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
         expect(mocks.fetchSuppliersFunc).not.toHaveBeenCalled();
-        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Supplier completed successfully!', 'success');
+        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Постачальника успішно збережено!', 'success');
     });
 
     it('updates a supplier and closes the edit dialog after success', async () => {
@@ -166,7 +166,7 @@ describe('SupplierPage integration', () => {
         })));
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         expect(mocks.fetchSuppliersFunc).toHaveBeenCalledOnce();
-        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Supplier completed successfully!', 'success');
+        expect(mocks.showSnackbarMessage).toHaveBeenCalledWith('Постачальника успішно збережено!', 'success');
     });
 
     it('does not show a success message or close the edit dialog when supplier update fails', async () => {
@@ -188,7 +188,7 @@ describe('SupplierPage integration', () => {
         ));
         expect(screen.getByRole('dialog')).toBeTruthy();
         expect(mocks.fetchSuppliersFunc).not.toHaveBeenCalled();
-        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Supplier completed successfully!', 'success');
+        expect(mocks.showSnackbarMessage).not.toHaveBeenCalledWith('Постачальника успішно збережено!', 'success');
     });
 
     it('checks supplier dependencies before opening the delete confirmation', async () => {
