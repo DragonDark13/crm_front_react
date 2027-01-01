@@ -116,7 +116,7 @@ const CustomerPage: React.FC = () => {
                     showSnackbarMessage('Покупця успішно оновлено!', 'success');
                 },
                 onError: (error) => {
-                    showSnackbarMessage('Error updating customer: ' + getApiErrorMessage(error), 'error');
+                    showSnackbarMessage('Помилка оновлення покупця: ' + getApiErrorMessage(error), 'error');
                 },
                 onRefreshError: () => {
                     showSnackbarMessage('Customer was updated, but the customer list could not be refreshed.', 'warning');
