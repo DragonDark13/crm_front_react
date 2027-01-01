@@ -136,8 +136,8 @@ const SupplierPage: React.FC = () => {
                 showSnackbarMessage('Supplier completed successfully!', 'success');
             })
             .catch((error) => {
-                console.error('There was an error saving the supplier!', error);
-                showSnackbarMessage('There was an error saving the supplier!', "error");
+                console.error('Не вдалося зберегти постачальника!', error);
+                showSnackbarMessage('Не вдалося зберегти постачальника!', "error");
             });
     };
 
@@ -173,7 +173,7 @@ const SupplierPage: React.FC = () => {
             setOpenEditModal(false);
         } catch (error) {
             console.error('Error editing supplier:', error);
-            showSnackbarMessage('There was an error updating the supplier!', 'error');
+            showSnackbarMessage('Не вдалося оновити постачальника!', 'error');
         }
     };
 
