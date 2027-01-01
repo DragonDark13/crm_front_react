@@ -189,10 +189,10 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
                     </Typography>
                     <Grid container alignItems={"center"} spacing={2}>
                         <Grid item xs={12} md={3}>
-                            <DateFieldCustom label="Sale Date" value={saleDate}
+                            <DateFieldCustom label="Дата продажу" value={saleDate}
                                              onChange={(e) => setSaleDate(e.target.value)}/>
                             {/*<TextField*/}
-                            {/*    label="Sale Date"*/}
+                            {/*    label="Дата продажу"*/}
                             {/*    type="date"*/}
                             {/*    value={saleDate}*/}
                             {/*    onChange={(e) => setSaleDate(e.target.value)}*/}
@@ -203,10 +203,10 @@ const GiftSetSaleModal: React.FC<IGiftSetSaleModalProps> = ({
 
                         </Grid>
                         <Grid item xs={12} md={3}>
-                            <PriceField sx={{marginBottom: 0}} label="Selling Price" value={sellingPrice}
+                            <PriceField sx={{marginBottom: 0}} label="Ціна продажу" value={sellingPrice}
                                         onChange={(e) => setSellingPrice(parseFloat(e.target.value))}/>
                             {/*<TextField*/}
-                            {/*    label="Selling Price"*/}
+                            {/*    label="Ціна продажу"*/}
                             {/*    type="number"*/}
                             {/*    value={sellingPrice}*/}
                             {/*    onChange={(e) => setSellingPrice(parseFloat(e.target.value))}*/}
