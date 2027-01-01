@@ -333,7 +333,7 @@ function App() {
                         {lowQuantityProducts.length > 0 && (
                             <IconButton
                                 onClick={() => handleModalOpen("openNotificationDrawer")}
-                                title={`Low quantity products: ${lowQuantityProducts.length}`} // Tooltip for low quantity products
+                                title={`Товарів із низьким залишком: ${lowQuantityProducts.length}`} // Tooltip for low quantity products
                             >
                                 <Badge badgeContent={lowQuantityProducts.length} color="error">
                                     <NotificationImportantIcon/>
@@ -341,14 +341,14 @@ function App() {
                             </IconButton>
                         )}
                         {isAuthenticated ? (
-                            <Button variant={"text"} onClick={handleLogout} title="Logout" endIcon={<ExitToAppIcon/>}>
+                            <Button variant={"text"} onClick={handleLogout} title="Вийти" endIcon={<ExitToAppIcon/>}>
                                 Вийти
                             </Button>
                         ) : (
                             <Button
                                 variant={"text"}
                                 onClick={() => navigate('/crm_front_react/login')}
-                                title="Login"
+                                title="Увійти"
                                 endIcon={<LoginIcon/>}
                             >
                                 Увійти
