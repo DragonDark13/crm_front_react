@@ -31,7 +31,7 @@ const Dashboard: React.FC = () => {
                 </Typography>
 
                 <Typography variant="body1" align="center" sx={{marginBottom: 2}}>
-                    You are successfully logged in!
+                    Ви успішно ввійшли в систему!
                 </Typography>
 
                 <Typography variant="body2" align="center" sx={{marginBottom: 4}}>
