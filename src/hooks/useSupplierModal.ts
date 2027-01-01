@@ -39,11 +39,11 @@ export const useSupplierModal = <T extends ISupplierID>(
                     supplier_id: response.supplier_id,
                 });
 
-                showSnackbarMessage('Supplier completed successfully!', 'success');
+                showSnackbarMessage('Постачальника успішно додано!', 'success');
             })
             .catch((error) => {
-                console.error('There was an error saving the supplier!', error);
-                showSnackbarMessage('There was an error saving the supplier!', 'error');
+                console.error('Не вдалося зберегти постачальника!', error);
+                showSnackbarMessage('Не вдалося зберегти постачальника!', 'error');
             });
     };
 
